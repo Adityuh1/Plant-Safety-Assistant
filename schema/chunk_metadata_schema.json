@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GACL Chunk Metadata Schema",
+  "description": "Canonical metadata schema for GACL Chemical Plant Safety Assistant vector chunks. Version-aware, role-filtered, and temporally tagged.",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "chunk_id",
+    "doc_id",
+    "doc_type",
+    "section_title",
+    "version",
+    "status",
+    "clearance_role",
+    "content",
+    "content_hash",
+    "created_at"
+  ],
+  "properties": {
+    "chunk_id": {
+      "type": "string",
+      "pattern": "^GACL-(SDS|SOP)-[A-Z0-9-]+-SEC[0-9A-Z-]+(-(P[0-9]+))?$",
+      "description": "Unique identifier: GACL-{doc_id}-SEC{nn}[-P{n}]",
+      "examples": [
+        "GACL-SDS-GACL-002-SEC08",
+        "GACL-SOP-GACL-TANK-02-SEC05-P1"
+      ]
+    },
+    "doc_id": {
+      "type": "string",
+      "description": "Parent document identifier",
+      "examples": [
+        "SDS-GACL-001",
+        "SOP-GACL-TANK-02"
+      ]
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "SDS",
+        "SOP"
+      ],
+      "description": "Document type classification"
+    },
+    "chemical": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Chemical name (null for SOPs that cover procedures, not specific chemicals)",
+      "examples": [
+        "Caustic Soda Lye",
+        "Liquid Chlorine",
+        "Hydrochloric Acid",
+        "Hydrogen Peroxide"
+      ]
+    },
+    "section_title": {
+      "type": "string",
+      "description": "Section heading text",
+      "examples": [
+        "HAZARD IDENTIFICATION",
+        "EXPOSURE CONTROLS / PERSONAL PROTECTION"
+      ]
+    },
+    "section_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Section number within document"
+    },
+    "content": {
+      "type": "string",
+      "description": "Full section text content (never truncated mid-sentence)",
+      "minLength": 50
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Document version number",
+      "examples": [
+        "5.0",
+        "2.0",
+        "1.1"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "DEPRECATED"
+      ],
+      "description": "Document lifecycle status. DEPRECATED triggers mandatory warning banner.",
+      "default": "CURRENT"
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "If DEPRECATED, the doc_id of the replacement document",
+      "examples": [
+        "SOP-GACL-TANK-02 v2.0",
+        null
+      ]
+    },
+    "clearance_role": {
+      "type": "string",
+      "enum": [
+        "visitor",
+        "operator",
+        "ehs_specialist"
+      ],
+      "description": "Minimum role required to access this chunk. Pre-retrieval filter.",
+      "default": "operator"
+    },
+    "source_file": {
+      "type": "string",
+      "description": "Original source filename"
+    },
+    "chunk_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zero-based index of this chunk within the document"
+    },
+    "total_chunks": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total number of chunks from this document"
+    },
+    "char_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Character count of chunk content"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{16}$",
+      "description": "SHA-256 hash (first 16 chars) for content deduplication"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of chunk creation"
+    }
+  },
+  "additionalProperties": false
+}

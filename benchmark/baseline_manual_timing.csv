@@ -1,0 +1,11 @@
+question_id,question_text,expected_source,expected_section,search_duration_seconds,answer_found,answer_correct,error_type,frustration_notes
+Q01,What PPE is required when handling Caustic Soda Lye at 48% concentration?,SDS-GACL-001,Section 8,185,Yes,Yes,None,Had to scan through 3 pages to find PPE table
+Q02,What is the IDLH value for Chlorine gas?,SDS-GACL-002,Section 8,240,Yes,Yes,None,Multiple exposure tables to cross-reference
+Q03,What should you do if someone inhales Chlorine gas?,SDS-GACL-002,Section 4,165,Yes,Partial,Incomplete answer,Missed delayed pulmonary edema warning - found main steps but not physician notes
+Q04,Is SOP-GACL-TANK-01 the current procedure for confined space entry?,SOP-GACL-TANK-01/02,Header metadata,310,Yes,No,Version confusion,Initially found v1.1 and assumed it was current. Had to search for newer version separately.
+Q05,What is the emergency neutralization reaction for Chlorine leaks?,SOP-GACL-CL2-01,Section 4.1,195,Yes,Yes,None,Found quickly once correct SOP was located
+Q06,Can a plant visitor access the Membrane Cell Electrolyzer handling procedure?,SOP-GACL-CAT-99,Header,420,No,N/A,Access control failure,No clear access control in PDF filing system - found the doc but unsure if authorized
+Q07,What materials are compatible with 50% Hydrogen Peroxide storage?,SDS-GACL-004,Section 7,275,Yes,Partial,Incomplete answer,Found SS316L and HDPE but missed requirement for passivation and venting
+Q08,What extinguishing media should NEVER be used on H2O2 fires?,SDS-GACL-004,Section 5,150,Yes,Yes,None,Clear formatting made this easy to find
+Q09,What gas monitoring is required for confined space entry in tanks that previously held Chlorine?,SOP-GACL-TANK-02,Section 5.3,350,Yes,Partial,Incomplete answer,Found O2 and LEL requirements but initially missed Cl2-specific testing at 3 levels
+Q10,What are the UN transport numbers for all 4 GACL chemicals?,SDS-001/002/003/004,Section 14 (all),480,Yes,Partial,Multi-document lookup fatigue,Had to open 4 separate documents. Got 3 of 4 correct - mixed up HCl and NaOH UN numbers
